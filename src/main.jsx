@@ -679,7 +679,7 @@ function Dashboard({ testMode = false }) {
   const [now, setNow] = useState(Date.now());
   const [testCarriers, setTestCarriers] = useState(() => {
     const saved = localStorage.getItem(testMode ? TEST_CARRIER_KEY : PANEL_CARRIER_KEY);
-    if (!saved) return [];
+    if (!saved) return ["TODAS"];
     try {
       const parsed = JSON.parse(saved);
       return Array.isArray(parsed) ? parsed : [saved];
@@ -1464,7 +1464,7 @@ function Dashboard({ testMode = false }) {
         { merge: true },
       );
       setScheduleLink(savedLink);
-      setTestCarriers([]);
+      setTestCarriers(["TODAS"]);
       setTestCdc("TODOS");
     } catch (error) {
       setScheduleError(error.message || "Não foi possível salvar o link.");
