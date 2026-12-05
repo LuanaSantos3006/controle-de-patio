@@ -440,7 +440,7 @@ const sheetCsvUrl = (link) => {
   if (publishedId) {
     const params = new URLSearchParams({ output: "csv", gid });
     if (range) params.set("range", range);
-    return `https://docs.google.com/spreadsheets/d/e/${publishedId}/pub?${params}`;
+    return `/api/sheets?publishedId=${encodeURIComponent(publishedId)}&${params}`;
   }
   const id =
     url.pathname.match(
@@ -455,7 +455,7 @@ const sheetCsvUrl = (link) => {
   const params = new URLSearchParams({ tqx: "out:csv", gid });
   if (range) params.set("range", range);
   if (query) params.set("tq", query);
-  return `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?${params}`;
+  return `/api/sheets?id=${encodeURIComponent(id)}&${params}`;
 };
 const programDateKey = (dateValue) => {
   const value = (dateValue || "").trim();
